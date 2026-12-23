@@ -1,0 +1,199 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/comanufacturing",
+      "destination": "/#capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/brand-partners",
+      "destination": "/#partners",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#start",
+      "permanent": true
+    },
+    {
+      "source": "/2023/10/26/cookies",
+      "destination": "/#cookies",
+      "permanent": true
+    },
+    {
+      "source": "/2023/11/19/cakes-and-brownies",
+      "destination": "/#cakes",
+      "permanent": true
+    },
+    {
+      "source": "/2023/11/20/muffins-and-bites",
+      "destination": "/#muffins",
+      "permanent": true
+    },
+    {
+      "source": "/2023/11/20/stuffed",
+      "destination": "/#stuffed",
+      "permanent": true
+    },
+    {
+      "source": "/2023/11/20/cookie-ice-cream-sandwiches",
+      "destination": "/#capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/2023/11/20/pre-portioned-ice-cream",
+      "destination": "/#capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/2024/09/08/packaging",
+      "destination": "/#approach",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(img|assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev.freshcoastbaking.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/auth/:p*",
+      "destination": "/api/app?route=auth/:p*"
+    },
+    {
+      "source": "/api/me",
+      "destination": "/api/app?route=me"
+    },
+    {
+      "source": "/api/feedback",
+      "destination": "/api/app?route=feedback"
+    },
+    {
+      "source": "/api/feedback/:p*",
+      "destination": "/api/app?route=feedback/:p*"
+    },
+    {
+      "source": "/api/edits",
+      "destination": "/api/app?route=edits"
+    },
+    {
+      "source": "/api/edits/:p*",
+      "destination": "/api/app?route=edits/:p*"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/app?route=upload"
+    },
+    {
+      "source": "/api/leads",
+      "destination": "/api/app?route=leads"
+    },
+    {
+      "source": "/api/leads/:p*",
+      "destination": "/api/app?route=leads/:p*"
+    },
+    {
+      "source": "/api/publishes",
+      "destination": "/api/app?route=publishes"
+    },
+    {
+      "source": "/api/publishes/:p*",
+      "destination": "/api/app?route=publishes/:p*"
+    },
+    {
+      "source": "/api/publish",
+      "destination": "/api/app?route=publish"
+    },
+    {
+      "source": "/api/users",
+      "destination": "/api/app?route=users"
+    },
+    {
+      "source": "/api/users/:p*",
+      "destination": "/api/app?route=users/:p*"
+    },
+    {
+      "source": "/api/hooks/:p*",
+      "destination": "/api/app?route=hooks/:p*"
+    }
+  ],
+  "functions": {
+    "api/app.js": {
+      "maxDuration": 60
+    }
+  }
+}

@@ -1,0 +1,413 @@
+---
+// Fresh Coast Baking Co. — home page. One page; every section is an #id.
+// Old WordPress URLs are redirected in vercel.json.
+import site from '../content/site.json';
+const year = new Date().getFullYear();
+const isDev = process.env.FC_SITE === 'dev' || process.env.VERCEL_GIT_COMMIT_REF === 'dev';
+// Escape a JSON string and turn "\n" into <br> (for headings with a line break).
+const br = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).split('\n').join('<br>');
+const { nav, hero, capabilities, approach, safety, partners, about, faq, start, footer } = site;
+const lines = capabilities.lines;
+const lineIcon = {"cookies": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"#e0a764\" stroke=\"#9a5a22\" stroke-width=\"1.2\"/><circle cx=\"9\" cy=\"9\" r=\"1.5\" fill=\"#3b1d0c\"/><circle cx=\"14.5\" cy=\"8.5\" r=\"1.2\" fill=\"#3b1d0c\"/><circle cx=\"15\" cy=\"14\" r=\"1.6\" fill=\"#3b1d0c\"/><circle cx=\"9.5\" cy=\"15\" r=\"1.2\" fill=\"#3b1d0c\"/>", "stuffed": "<path d=\"M3 13a9 9 0 0 1 18 0z\" fill=\"#e0a764\" stroke=\"#9a5a22\" stroke-width=\"1.2\"/><path d=\"M3 13h18v2.2H3z\" fill=\"#ff8fb8\"/><path d=\"M3 15.2h18a9 6 0 0 1-18 0z\" fill=\"#d6964f\" stroke=\"#9a5a22\" stroke-width=\"1.2\"/><circle cx=\"9\" cy=\"9.5\" r=\"1.2\" fill=\"#3b1d0c\"/><circle cx=\"14\" cy=\"8.5\" r=\"1\" fill=\"#3b1d0c\"/>", "cakes": "<rect x=\"3.5\" y=\"8\" width=\"17\" height=\"11\" rx=\"1.5\" fill=\"#5a311a\"/><path d=\"M3.5 9.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5c-2 1.5-3 0-4.5 1s-3 0-4.5 1-3-1-4.5 0-2.5 0-3.5-.5z\" fill=\"#3a1c0c\"/><path d=\"M12 8v11\" stroke=\"#2a1407\" stroke-width=\"1\"/>", "muffins": "<path d=\"M6 12h12l-1.6 8H7.6z\" fill=\"#ffd6e5\" stroke=\"#d1678f\" stroke-width=\"1.1\"/><path d=\"M9 12.5 9.6 20M12 12.5V20M15 12.5 14.4 20\" stroke=\"#d1678f\" stroke-width=\".9\"/><path d=\"M5 12.5c-.5-4 3-7 7-7s7.5 3 7 7z\" fill=\"#c98a46\" stroke=\"#8a5220\" stroke-width=\"1.1\"/><circle cx=\"10\" cy=\"9\" r=\"1\" fill=\"#3b1d0c\"/><circle cx=\"14\" cy=\"9.8\" r=\"1\" fill=\"#3b1d0c\"/>", "ice-cream-sandwiches": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"4.5\" rx=\"1.6\" fill=\"#4a2512\"/><rect x=\"3.6\" y=\"9.5\" width=\"16.8\" height=\"5\" fill=\"#fff6ea\" stroke=\"#e3cfae\" stroke-width=\".8\"/><rect x=\"3\" y=\"14.5\" width=\"18\" height=\"4.5\" rx=\"1.6\" fill=\"#4a2512\"/><circle cx=\"7\" cy=\"7.2\" r=\".7\" fill=\"#7a4a2a\"/><circle cx=\"12\" cy=\"7.2\" r=\".7\" fill=\"#7a4a2a\"/><circle cx=\"17\" cy=\"7.2\" r=\".7\" fill=\"#7a4a2a\"/>", "ice-cream": "<path d=\"M5 12h14l-1.8 8H6.8z\" fill=\"#7cc8ee\" stroke=\"#2c8dbf\" stroke-width=\"1.1\"/><circle cx=\"9\" cy=\"10\" r=\"3.6\" fill=\"#ffc2d6\"/><circle cx=\"15\" cy=\"10\" r=\"3.6\" fill=\"#fff3d6\"/><circle cx=\"12\" cy=\"7\" r=\"3.6\" fill=\"#8a5a3a\"/>"};
+const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+// Our own /img/ photos have an -800 copy; an owner's uploaded photo (Blob URL) has none, so it gets no srcset.
+const srcset = (p) => p.small && /^\/img\/.+\.jpg$/.test(p.src) ? `${p.src.replace('.jpg', '-800.jpg')} 800w, ${p.src} ${p.w}w` : undefined;
+
+---
+<!doctype html>
+<html lang="en" data-type="service" data-radius="round" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{isDev && <meta name="robots" content="noindex, nofollow">}
+<title>Fresh Coast Baking Co.: contract bakery manufacturing in Detroit, MI</title>
+<meta name="description" content="Woman-owned, SQF-certified co-manufacturer in Detroit making cookies, stuffed cookies, cakes, brownies and muffins for growing food brands.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fresh Coast Baking Co.: contract bakery manufacturing in Detroit, MI">
+<meta property="og:description" content="Cookies, stuffed cookies, cakes, brownies and muffins, developed, made and packed for your brand.">
+<meta property="og:image" content="https://freshcoastbaking.com/share.jpg">
+<meta property="og:url" content="https://freshcoastbaking.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#f8f8f3">
+<link rel="canonical" href="https://freshcoastbaking.com/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style is:inline>
+:root {
+  --p-bg: #f8f8f3; --p-surface: #e4f2ef; --p-ink: #14203a; --p-muted: #626b7c;
+  --p-accent: #2547c9; --p-accent-ink: #f8f8f3; --p-action: #2547c9; --p-action-ink: #f8f8f3;
+  --p-inv-bg: #14203a; --p-inv-surface: #212d46; --p-inv-ink: #f8f8f3; --p-inv-muted: #989fa9;
+  --p-inv-accent: #f8f8f3; --p-inv-accent-ink: #14203a; --p-inv-action: #f8f8f3; --p-inv-action-ink: #14203a;
+  --font-display: "Albert Sans", system-ui, sans-serif;
+  --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json" is:inline>
+{"@context":"https://schema.org","@type":"Organization","name":"Fresh Coast Baking Co.","url":"https://freshcoastbaking.com/","logo":"https://freshcoastbaking.com/img/fresh-coast-logo.png","description":"Family-owned, woman-owned, SQF-certified contract bakery and co-manufacturer in Detroit, Michigan.","foundingDate":"2022","address":{"@type":"PostalAddress","telephone":"+1-734-660-0557","streetAddress":"4731 Bellevue St","addressLocality":"Detroit","addressRegion":"MI","postalCode":"48207","addressCountry":"US"},"founder":[{"@type":"Person","name":"Suzanne Dysart"},{"@type":"Person","name":"Franz Narowski"}],"numberOfEmployees":{"@type":"QuantitativeValue","value":20}}
+</script>
+</head>
+<body id="page-top">
+<!-- type: service (site-kind other: a co-manufacturer is hired by food brands)
+     deal: hero split, nav nav-mega, close close-type, footer footer-dark (footer-visit dealt first: no visiting hours
+     for a plant, dealt again), rhythm dark-band, buttons arrow, mark: the client's own logo, palette: the client's
+     own colours from the logo (start.mjs brand), type albert, radius round
+     moments: word-highlight (#approach); photo-chapters removed with #process at the owners' request -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo nav__logo--full" href="#page-top" aria-label="Fresh Coast Baking Co., home"><img class="site-logo site-logo--full" src={nav.logo.src} srcset="/img/fresh-coast-logo-full-240.png 240w, /img/fresh-coast-logo-full.png 480w" sizes="80px" alt={nav.logo.alt} width="240" height="198"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#capabilities" data-edit="nav.links.capabilities" data-edit-mode="text-node">{nav.links.capabilities}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            {nav.menu.groups.map((g, gi) => (<>{gi > 0 && '\n            '}<div class="menu-col span-3">
+              <p class="t-label" data-edit={`nav.menu.groups.${gi}.label`}>{g.label}</p>
+              {g.items.map((it, ii) => (<>{ii > 0 && '\n              '}<a href={it.href} data-edit={`nav.menu.groups.${gi}.items.${ii}.name`} data-edit-mode="text-node">{it.name}<span data-edit={`nav.menu.groups.${gi}.items.${ii}.sub`}>{it.sub}</span></a></>
+              ))}
+            </div></>
+            ))}
+            <a class="menu-card span-3 start-10" href="#approach">
+              <div class="panel"><img class="frame__img" src={nav.menu.card.img.src} alt={nav.menu.card.img.alt} loading="lazy" srcset={nav.menu.card.img.srcset && nav.menu.card.img.srcset.includes(nav.menu.card.img.src.replace('.jpg', '')) ? nav.menu.card.img.srcset : undefined} sizes="302px" data-edit-photo="nav.menu.card.img.src"></div>
+              <span class="t-card" data-edit="nav.menu.card.title">{nav.menu.card.title}</span>
+              <span class="t-small muted" data-edit="nav.menu.card.sub">{nav.menu.card.sub}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#safety" data-edit="nav.links.certifications">{nav.links.certifications}</a></div>
+      <div class="nav__item"><a class="nav__link" href="#partners" data-edit="nav.links.partners">{nav.links.partners}</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about" data-edit="nav.links.about">{nav.links.about}</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#start" data-edit="cta">{site.cta}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split has-wave" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker" data-edit="hero.kicker">{hero.kicker}</p>
+        <h1 id="hero-h" data-edit="hero.title" set:html={br(hero.title)}></h1>
+        <p class="hero__lead" data-edit="hero.lead">{hero.lead}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start" data-edit="cta">{site.cta}</a><a class="btn btn--secondary" href="#capabilities" data-edit="hero.secondary">{hero.secondary}</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <video class="hero-film" src={hero.video.src} poster={hero.video.poster} muted loop playsinline preload="auto" width="1280" height="720" aria-label={hero.video.label} data-autoplay data-edit-photo="hero.video.src"></video>
+        <button class="loop-pause" type="button" aria-label="Pause the video" aria-pressed="false" data-film-toggle><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pause" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i-play" d="M3 1.5v11L12 7z"/></svg></button>
+        <div class="ly-float">
+          <div class="ly-float__title">{hero.float.before}<span aria-hidden="true">{hero.float.heart}</span>{hero.float.after}</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="capabilities" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cap-h" data-edit="capabilities.title" data-edit-mode="text-node">{capabilities.title}<span class="muted" data-edit="capabilities.titleMuted">{capabilities.titleMuted}</span></h2>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-5">
+          {lines.map((l, i) => (
+            <li id={l.id} data-peek-to={l.id} tabindex="0"><span class="rows__name" data-edit={`capabilities.lines.${i}.name`} data-edit-mode="text-node"><svg class="line__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" set:html={lineIcon[l.id]}></svg>{l.name}</span><p data-edit={`capabilities.lines.${i}.line`}>{l.line}</p></li>
+          ))}
+          <li class="rows__more"><p data-edit="capabilities.more.text" data-edit-mode="text-node">{capabilities.more.text}<a class="link" href="#start" data-edit="capabilities.more.link">{capabilities.more.link}</a></p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7 peek-frame">
+          {lines.map((l, i) => (
+            <div class="peek-set" data-peek-for={l.id} hidden={i > 0}>
+              <div class="carousel" data-carousel aria-roledescription="carousel" aria-label={`${l.name} photos`}>
+                <div class="carousel__track" tabindex="0">
+                  {l.pics.map((p, j) => (
+                    <figure class={`carousel__slide${p.cutout ? ' is-cutout' : ''}`} aria-roledescription="slide" aria-label={`${j + 1} of ${l.pics.length}`} hidden={j > 0}>
+                      <img src={p.src} srcset={srcset(p)} sizes="(max-width: 639px) 100vw, 1100px" alt={p.alt} width={p.w} height={p.h} loading={j === 0 ? 'eager' : 'lazy'} data-edit-photo={`capabilities.lines.${i}.pics.${j}.src`} />
+                    </figure>
+                  ))}
+                </div>
+                {l.pics.length > 1 && (
+                  <div class="carousel__controls">
+                    <button class="carousel__btn" type="button" data-prev aria-label={`Previous ${l.name.toLowerCase()} photo`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                    <button class="carousel__btn" type="button" data-play aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+                    <span class="carousel__count" aria-live="polite">1 / {l.pics.length}</span>
+                    <button class="carousel__btn" type="button" data-next aria-label={`Next ${l.name.toLowerCase()} photo`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="approach" data-moment="word-highlight" aria-label="How we work">
+    <div class="wrap">
+      <p class="t-label" data-edit="approach.label">{approach.label}</p>
+      <p class="mo-wh__text">{approach.text.before}<strong data-edit="approach.text.highlight">{approach.text.highlight}</strong>{approach.text.after}</p>
+      <div class="approach__strip" aria-hidden="false">
+        {approach.strip.map((p, i) => (<>{i > 0 && '\n        '}<img src={p.src} srcset={srcset(p)} sizes="(max-width: 639px) 100vw, 420px" alt={p.alt} width={p.w} height={p.h} loading="lazy" data-edit-photo={`approach.strip.${i}.src`}></>
+        ))}
+        <div class="approach__film"><video src={approach.video.src} poster={approach.video.poster} muted loop playsinline preload="none" width="1280" height="720" aria-label={approach.video.label} data-autoplay data-edit-photo="approach.video.src"></video><button class="loop-pause" type="button" aria-label="Pause the videos" aria-pressed="false" data-film-toggle><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pause" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i-play" d="M3 1.5v11L12 7z"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="safety" aria-labelledby="safety-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="safety-h" data-edit="safety.title">{safety.title}</h2>
+      </div>
+      <div class="cert-logos">
+        {safety.certs.map((c, i) => (<>{i > 0 && '\n        '}{c.img ? (
+        <div class="cert-logo"><img src={c.img.src} alt={c.img.alt} width={c.img.w} height={c.img.h} loading="lazy" data-edit-photo={`safety.certs.${i}.img.src`}></div>
+        ) : (
+        <div class="cert-logo cert-logo--type"><span class="cert-logo__big" data-edit={`safety.certs.${i}.big`}>{c.big}</span><span class="cert-logo__small" data-edit={`safety.certs.${i}.small`}>{c.small}</span></div>
+        )}</>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 partners__text">
+          <h2 id="partners-h" data-edit="partners.title">{partners.title}</h2>
+          <p data-edit="partners.lede">{partners.lede}</p>
+          <ul class="partner-list">
+            {partners.list.map((pt, i) => (<>{i > 0 && '\n            '}<li><a class="partner-row" href={pt.href} rel="noopener" target="_blank"><span class="partner-row__logo"><img src={pt.logo.src} alt="" width={pt.logo.w} height={pt.logo.h} loading="lazy" data-edit-photo={`partners.list.${i}.logo.src`}></span><span><span class="partner__name" data-edit={`partners.list.${i}.name`}>{pt.name}</span><span class="t-small muted" data-edit={`partners.list.${i}.desc`}>{pt.desc}</span></span></a></li></>
+            ))}
+          </ul>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <div class="carousel" data-carousel aria-roledescription="carousel" aria-label={partners.carousel.label}>
+            <div class="carousel__track" tabindex="0">
+              {partners.carousel.slides.map((p, j, all) => (<>{j > 0 && '\n              '}<figure class={`carousel__slide${p.cutout ? ' is-cutout' : ''}`} aria-roledescription="slide" aria-label={`${j + 1} of ${all.length}`} hidden={j > 0}><img src={p.src} srcset={srcset(p)} sizes="(max-width: 639px) 100vw, 1100px" alt={p.alt} width={p.w} height={p.h} loading="lazy" data-edit-photo={`partners.carousel.slides.${j}.src`}></figure></>
+              ))}
+            </div>
+            <div class="carousel__controls">
+              <button class="carousel__btn" type="button" data-prev aria-label="Previous partner photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              <button class="carousel__btn" type="button" data-play aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+                    <span class="carousel__count" aria-live="polite">1 / {partners.carousel.slides.length}</span>
+              <button class="carousel__btn" type="button" data-next aria-label="Next partner photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid about__grid">
+        <div class="span-5 about__text">
+          <h2 id="about-h" data-edit="about.title">{about.title}</h2>
+          <p data-edit="about.text">{about.text}</p>
+        </div>
+        {about.founders.map((f, i) => (<>{i > 0 && '\n        '}<div class={`tile tile--portrait span-3 start-${7 + 3 * i}`}>
+          <img src={f.img.src} alt={f.img.alt} width={f.img.w} height={f.img.h} loading="lazy" data-edit-photo={`about.founders.${i}.img.src`}>
+          <p class="tile__name" data-edit={`about.founders.${i}.name`}>{f.name}</p>
+          <p class="t-small muted" data-edit={`about.founders.${i}.role`}>{f.role}</p>
+        </div></>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h" data-edit="faq.title">{faq.title}</h2>
+          <p class="muted" data-edit="faq.lede">{faq.lede}</p>
+        </div>
+        <div class="faq span-6 start-7">
+          {faq.items.map((it, i) => (<>{i > 0 && '\n          '}<div class="faq__item"><h3 data-edit={`faq.items.${i}.q`}>{it.q}</h3><p data-edit={`faq.items.${i}.a`}>{it.a}</p></div></>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4 start__text">
+          <h2 id="start-h" data-edit="start.title">{start.title}</h2>
+          <p data-edit="start.lede">{start.lede}</p>
+          <div class="start__film frame frame--photo">
+            <video src={start.video.src} poster={start.video.poster} muted loop playsinline preload="none" width="960" height="540" aria-label={start.video.label} data-autoplay data-edit-photo="start.video.src"></video>
+            <button class="loop-pause" type="button" aria-label="Pause the videos" aria-pressed="false" data-film-toggle><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pause" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i-play" d="M3 1.5v11L12 7z"/></svg></button>
+          </div>
+        </div>
+        <form class="form prequal span-6 start-7" action="mailto:projects@freshcoastbaking.example" method="post" enctype="text/plain"
+              data-endpoint="/api/prequal" data-steps
+              data-sent="Your project request is in. We’ll review it and email you with next steps."
+              data-failed="Not sent: the connection failed. Your answers are still here; try again." novalidate>
+          <p class="prequal__progress t-small muted" data-step-label aria-live="polite">Step 1 of 3</p>
+
+          <fieldset class="prequal__step" data-step="1">
+            <legend>Your product</legend>
+            <fieldset class="field field--full chips" aria-describedby="f-type-err">
+              <legend>Product type (required)</legend>
+              <label class="chip chip--icon chip--dough"><input type="checkbox" name="product_type" value="Cookies" data-group-required><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e0a764" stroke="#9a5a22" stroke-width="1.2"/><circle cx="9" cy="9" r="1.5" fill="#3b1d0c"/><circle cx="14.5" cy="8.5" r="1.2" fill="#3b1d0c"/><circle cx="15" cy="14" r="1.6" fill="#3b1d0c"/><circle cx="9.5" cy="15" r="1.2" fill="#3b1d0c"/></svg>Cookies</label>
+              <label class="chip chip--icon chip--dough"><input type="checkbox" name="product_type" value="Stuffed"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 13a9 9 0 0 1 18 0z" fill="#e0a764" stroke="#9a5a22" stroke-width="1.2"/><path d="M3 13h18v2.2H3z" fill="#ff8fb8"/><path d="M3 15.2h18a9 6 0 0 1-18 0z" fill="#d6964f" stroke="#9a5a22" stroke-width="1.2"/><circle cx="9" cy="9.5" r="1.2" fill="#3b1d0c"/><circle cx="14" cy="8.5" r="1" fill="#3b1d0c"/></svg>Stuffed cookies</label>
+              <label class="chip chip--icon chip--choc"><input type="checkbox" name="product_type" value="Cakes and brownies"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11" rx="1.5" fill="#5a311a"/><path d="M3.5 9.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.5c-2 1.5-3 0-4.5 1s-3 0-4.5 1-3-1-4.5 0-2.5 0-3.5-.5z" fill="#3a1c0c"/><path d="M12 8v11" stroke="#2a1407" stroke-width="1"/></svg>Cakes and brownies</label>
+              <label class="chip chip--icon chip--muffin"><input type="checkbox" name="product_type" value="Muffins and bites"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 12h12l-1.6 8H7.6z" fill="#ffd6e5" stroke="#d1678f" stroke-width="1.1"/><path d="M9 12.5 9.6 20M12 12.5V20M15 12.5 14.4 20" stroke="#d1678f" stroke-width=".9"/><path d="M5 12.5c-.5-4 3-7 7-7s7.5 3 7 7z" fill="#c98a46" stroke="#8a5220" stroke-width="1.1"/><circle cx="10" cy="9" r="1" fill="#3b1d0c"/><circle cx="14" cy="9.8" r="1" fill="#3b1d0c"/></svg>Muffins and bites</label>
+              <label class="chip chip--icon chip--else"><input type="checkbox" name="product_type" value="Something else"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.4.3-4.2 3.4 1.4 5.2L12 14.6l-4.5 2.9 1.4-5.2-4.2-3.4 5.4-.3z" fill="#ffd23f" stroke="#c99a00" stroke-width="1"/><path d="M19 15.5v4M17 17.5h4" stroke="#54ba60" stroke-width="1.8" stroke-linecap="round"/></svg>Something else</label>
+              <p class="field__error" id="f-type-err" hidden>Pick at least one product type.</p>
+            </fieldset>
+            <div class="field field--full"><label for="f-products">Products and number of SKUs (required)</label>
+              <input id="f-products" name="products" type="text" autocomplete="off" required aria-describedby="f-products-err" maxlength="300">
+              <p class="field__error" id="f-products-err" hidden>Write what you make and how many SKUs, like “Chocolate chip cookie, 3 SKUs”.</p></div>
+            <div class="field"><label for="f-volume">Estimated monthly volume (required)</label>
+              <input id="f-volume" name="monthly_volume" type="text" inputmode="numeric" pattern="[0-9][0-9,\.]*" autocomplete="off" required aria-describedby="f-volume-err" maxlength="12">
+              <p class="field__error" id="f-volume-err" hidden>Write the monthly volume as a number, like 20,000.</p></div>
+            <div class="field"><label for="f-volume-unit">Volume counted in</label>
+              <select id="f-volume-unit" name="volume_unit"><option>units</option><option>lb</option><option>cases</option></select></div>
+            <fieldset class="field field--full chips chips--radio">
+              <legend>Storage format (required)</legend>
+              <label class="chip chip--icon chip--sun"><input type="radio" name="storage" value="Ambient" required aria-describedby="f-storage-err"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#ffc93c"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="#f0a500" stroke-width="1.8" stroke-linecap="round"/></svg>Ambient</label>
+              <label class="chip chip--icon chip--ice"><input type="radio" name="storage" value="Frozen"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" stroke="#2c9bd6" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>Frozen</label>
+              <label class="chip chip--icon chip--both"><input type="radio" name="storage" value="Both"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="#ffc93c"/><path d="M8 3.5v1.5M8 13v1.5M2.5 9H4M12 9h1.5" stroke="#f0a500" stroke-width="1.5" stroke-linecap="round"/><path d="M16.5 11v10M12.2 13.5l8.6 5M12.2 18.5l8.6-5" stroke="#2c9bd6" stroke-width="1.5" stroke-linecap="round"/></svg>Both</label>
+              <label class="chip chip--icon"><input type="radio" name="storage" value="Not sure"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e9eefb" stroke="#7c8bb0" stroke-width="1.2"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.6 2.5c-.7.3-1 .8-1 1.5v.5" stroke="#3d4a6b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#3d4a6b"/></svg>Not sure</label>
+              <p class="field__error" id="f-storage-err" hidden>Pick ambient, frozen, both or not sure.</p>
+            </fieldset>
+            <div class="btn-row"><button class="btn btn--primary" type="button" data-next>Next: production</button></div>
+          </fieldset>
+
+          <fieldset class="prequal__step" data-step="2">
+            <legend>How it is made and packed</legend>
+            <fieldset class="field field--full chips">
+              <legend>Packaging format</legend>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Clamshell"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11h16l-1.2 8H5.2z" fill="#dff3fb" stroke="#4aa3c8" stroke-width="1.2"/><path d="M4 11l2-5h12l2 5" fill="#eefaff" stroke="#4aa3c8" stroke-width="1.2"/><circle cx="9" cy="15" r="2" fill="#e0a764"/><circle cx="15" cy="15" r="2" fill="#e0a764"/></svg>Clamshell</label>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Flow wrap"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9l2 1.5L3 12l2 1.5L3 15h18l-2-1.5 2-1.5-2-1.5L21 9z" fill="#ff9fc3" stroke="#d1678f" stroke-width="1.1" stroke-linejoin="round"/><rect x="8" y="10.5" width="8" height="3" rx="1" fill="#fff"/></svg>Flow wrap</label>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Shrink wrap"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="2" fill="#c9a77a"/><path d="M4 9l16 6M4 14l16-6M10 6v13M14 6v13" stroke="#ffffff" stroke-width="1.2" opacity=".75"/></svg>Shrink wrap</label>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Hand pack"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 20v-8.5a1.5 1.5 0 0 1 3 0V10a1.5 1.5 0 0 1 3 0v.5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-1z" fill="#ffd9b8" stroke="#b87a4b" stroke-width="1.1"/><path d="M7 14 4.5 11.5a1.5 1.5 0 0 0-2 2L6 18" fill="#ffd9b8" stroke="#b87a4b" stroke-width="1.1"/></svg>Hand pack</label>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Bulk or foodservice"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z" fill="#d6a76c" stroke="#8a5a2a" stroke-width="1.1"/><path d="M3 8l9 4 9-4M12 12v9" stroke="#8a5a2a" stroke-width="1.1" fill="none"/><path d="M7.5 6l9 4" stroke="#8a5a2a" stroke-width="1.1"/></svg>Bulk or foodservice</label>
+              <label class="chip chip--icon"><input type="checkbox" name="packaging" value="Not decided"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e9eefb" stroke="#7c8bb0" stroke-width="1.2"/><circle cx="8" cy="12" r="1.3" fill="#3d4a6b"/><circle cx="12" cy="12" r="1.3" fill="#3d4a6b"/><circle cx="16" cy="12" r="1.3" fill="#3d4a6b"/></svg>Not decided</label>
+            </fieldset>
+            <fieldset class="field field--full chips chips--radio">
+              <legend>Recipe development or scale-up (required)</legend>
+              <label class="chip chip--icon"><input type="radio" name="development" value="Development and scale-up" required aria-describedby="f-dev-err"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3c3 0 5 3.5 5 8.5S15 19 12 19s-5-2.5-5-7.5S9 3 12 3z" fill="none" stroke="#7a56c7" stroke-width="1.4"/><path d="M9.5 5.5c1 3 1 8 0 12M14.5 5.5c-1 3-1 8 0 12M12 19v3" stroke="#7a56c7" stroke-width="1.2" fill="none"/></svg>Develop and scale up</label>
+              <label class="chip chip--icon"><input type="radio" name="development" value="Scale-up only"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="14" width="4" height="6" rx="1" fill="#54ba60"/><rect x="10" y="10" width="4" height="10" rx="1" fill="#42a2d8"/><rect x="16.5" y="5" width="4" height="15" rx="1" fill="#5a489c"/></svg>Scale up only</label>
+              <label class="chip chip--icon"><input type="radio" name="development" value="Recipe is production ready"><svg class="chip__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#54ba60"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Recipe is ready</label>
+              <p class="field__error" id="f-dev-err" hidden>Pick whether you need development, scale-up or neither.</p>
+            </fieldset>
+            <div class="field"><label for="f-shelf">Shelf life</label>
+              <input id="f-shelf" name="shelf_life" type="text" autocomplete="off" maxlength="80" list="shelf-options">
+              <datalist id="shelf-options"><option value="Under 2 weeks"></option><option value="30 days"></option><option value="60 days"></option><option value="90 days"></option><option value="6 months"></option><option value="12 months frozen"></option><option value="Not sure yet"></option></datalist></div>
+            <div class="field"><label for="f-launch">Target launch month</label>
+              <input id="f-launch" name="launch" type="month" autocomplete="off" aria-describedby="f-launch-err" data-min-today>
+              <p class="field__error" id="f-launch-err" hidden>Pick this month or a later one.</p></div>
+            <div class="field field--full"><label for="f-machinery">Special machinery</label>
+              <input id="f-machinery" name="machinery" type="text" autocomplete="off" maxlength="200"></div>
+            <div class="field field--full"><label for="f-notes">Anything else of note</label>
+              <textarea id="f-notes" name="notes" rows="2" maxlength="2000" aria-describedby="f-notes-hint"></textarea>
+              <p class="t-small muted" id="f-notes-hint">Allergens, claims such as gluten free or organic, certifications your buyer needs.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="button" data-back>Back</button><button class="btn btn--primary" type="button" data-next>Next: contact</button></div>
+          </fieldset>
+
+          <fieldset class="prequal__step" data-step="3">
+            <legend>How to reach you</legend>
+            <div class="field"><label for="f-first">First name (required)</label>
+              <input id="f-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="f-first-err" maxlength="80">
+              <p class="field__error" id="f-first-err" hidden>Write your first name.</p></div>
+            <div class="field"><label for="f-last">Last name (required)</label>
+              <input id="f-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="f-last-err" maxlength="80">
+              <p class="field__error" id="f-last-err" hidden>Write your last name.</p></div>
+            <div class="field"><label for="f-brand">Brand or company (required)</label>
+              <input id="f-brand" name="company" type="text" autocomplete="organization" required aria-describedby="f-brand-err" maxlength="120">
+              <p class="field__error" id="f-brand-err" hidden>Write the brand or company name.</p></div>
+            <div class="field"><label for="f-email">Work email (required)</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" maxlength="160">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@brand.com.</p></div>
+            <div class="field field--full"><label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+            <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="button" data-back>Back</button><button class="btn btn--primary" type="submit">Send project request</button></div>
+          </fieldset>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse has-wave has-wave--top" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h" data-edit="footer.title">{footer.title}</h2>
+        <p class="t-small muted" data-edit="footer.sub">{footer.sub}</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#start" data-edit="cta">{site.cta}</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <div class="footer__id">
+            <a class="footer__brand footer__brand--full" href="#page-top" aria-label="Fresh Coast Baking Co., back to top"><img src={footer.logo.src} alt={footer.logo.alt} width="480" height="396" loading="lazy"></a>
+            <div class="footer__idtext">
+              <p class="footer__lede" data-edit="footer.lede">{footer.lede}</p>
+              <address class="footer__address" data-edit="footer.address" data-edit-mode="text-node">{footer.address}<br><a class="footer__phone" href="tel:+17346600557" data-edit="footer.phone">{footer.phone}</a></address>
+            </div>
+          </div>
+          <details class="directions">
+            <summary class="link" data-edit="footer.directions">{footer.directions}</summary>
+            <div class="directions__menu">
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=4731+Bellevue+St,+Detroit,+MI+48207" target="_blank" rel="noopener">Google Maps</a>
+              <a href="https://maps.apple.com/?daddr=4731+Bellevue+St,+Detroit,+MI+48207" target="_blank" rel="noopener">Apple Maps</a>
+            </div>
+          </details>
+        </div>
+        {footer.columns.map((col, ci) => (<>{ci > 0 && '\n        '}<div class={`span-2 start-${7 + 2 * ci} footer__col`}><h3 data-edit={`footer.columns.${ci}.title`}>{col.title}</h3><ul>{col.links.map((ln, li) => (<li><a href={ln.href} data-edit={`footer.columns.${ci}.links.${li}.label`}>{ln.label}</a></li>))}</ul></div></>
+        ))}
+      </div>
+      <div class="footer__legal">
+        <span class="legal__left"><span>&copy; {year} Fresh Coast Baking Co.</span><a href="/privacy/">Privacy</a></span>
+        <a class="to-top" href="#page-top" aria-label="Jump back to the top of the page" data-edit="footer.toTop" data-edit-mode="text-node"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{footer.toTop}</a>
+        <div class="socials"></div>
+        <span class="t-small" data-edit="footer.trademarks">{footer.trademarks}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#start" data-edit="cta">{site.cta}</a>
+</nav>
+
+<script type="module" src="/assets/system.js" is:inline></script>
+<script type="module" src="/assets/motion/motion.js" is:inline></script>
+<script type="module" src="/assets/layout/layout.js" is:inline></script>
+<script src="/prequal.js" defer is:inline></script>
+<script src="/carousel.js" defer is:inline></script>
+<script src="/film.js" defer is:inline></script>
+<script src="/site.js" defer is:inline></script>
+<script src="/fun.js" defer is:inline></script>{isDev && <script is:inline src="/edit-overlay.js" defer></script>}{isDev && <script is:inline src="/fc-feedback.js" defer></script>}
+</body>
+</html>

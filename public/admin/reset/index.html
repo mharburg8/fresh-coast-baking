@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>Choose a new password · Fresh Coast admin</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="reset">
+<main class="auth">
+  <div class="auth__card">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Fresh Coast Baking Co.</a>
+    <div class="stack-sm">
+      <h1>Choose a new password</h1>
+      <p class="muted">Use at least 10 characters. A short sentence you'll remember works well.</p>
+    </div>
+    <div class="notice notice--bad" id="no-token" hidden>This link is missing its code. Please open the link from your email again, or <a href="/admin/forgot/">ask for a new one</a>.</div>
+    <form id="reset-form" class="stack" novalidate>
+      <div class="field">
+        <label for="password">New password <span class="req">(required)</span></label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-hint password-err">
+          <button type="button" class="btn btn--quiet pw-toggle" data-pw-toggle="password" aria-pressed="false">Show</button>
+        </div>
+        <p class="hint" id="password-hint">At least 10 characters.</p>
+        <p class="err" id="password-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="password2">Type it again <span class="req">(required)</span></label>
+        <input id="password2" name="password2" type="password" autocomplete="new-password" required aria-describedby="password2-err">
+        <p class="err" id="password2-err" hidden></p>
+      </div>
+      <div class="notice" id="form-msg" role="status" aria-live="polite"></div>
+      <button class="btn btn--primary btn--big" type="submit">Save new password</button>
+    </form>
+    <a href="/admin/login/">Back to sign in</a>
+  </div>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

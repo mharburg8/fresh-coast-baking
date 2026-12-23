@@ -1,0 +1,21 @@
+{
+  "name": "fresh-coast-baking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/prune-dist.mjs",
+    "preview": "astro preview",
+    "review": "FC_SITE=dev npm run build && node scripts/feedback-server.mjs",
+    "build:dev": "FC_SITE=dev npm run build"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.1",
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "3.12.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  }
+}

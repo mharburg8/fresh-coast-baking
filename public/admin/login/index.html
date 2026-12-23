@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>Sign in · Fresh Coast admin</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="login">
+<main class="auth">
+  <div class="auth__card">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Fresh Coast Baking Co.</a>
+    <div class="stack-sm">
+      <h1>Sign in</h1>
+      <p class="muted">For the Fresh Coast team: feedback, site changes and new requests.</p>
+    </div>
+    <form id="login-form" class="stack" novalidate>
+      <div class="field">
+        <label for="email">Email <span class="req">(required)</span></label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required aria-describedby="email-err">
+        <p class="err" id="email-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="password">Password <span class="req">(required)</span></label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-err">
+          <button type="button" class="btn btn--quiet pw-toggle" data-pw-toggle="password" aria-pressed="false">Show</button>
+        </div>
+        <p class="err" id="password-err" hidden></p>
+      </div>
+      <div class="notice" id="form-msg" role="status" aria-live="polite"></div>
+      <button class="btn btn--primary btn--big" type="submit">Sign in</button>
+      <a href="/admin/forgot/">Forgot password?</a>
+    </form>
+  </div>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

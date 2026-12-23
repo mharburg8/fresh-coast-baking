@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<meta name="fc-dev-url" content="https://dev.freshcoastbaking.com">
+<title>Admin · Fresh Coast</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="app">
+<a class="visually-hidden" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="/admin/"><span class="brand__mark" aria-hidden="true"></span>Fresh Coast admin</a>
+    <div class="top__me">
+      <a class="btn btn--quiet" id="dev-link" href="https://dev.freshcoastbaking.com/" target="_blank" rel="noopener">Dev site</a>
+      <a class="btn btn--quiet" href="/" target="_blank" rel="noopener">Live site</a>
+      <span id="me-name" class="visually-hidden"></span>
+      <button class="btn btn--quiet" type="button" id="logout">Sign out</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Admin sections">
+  <div class="tabs__list" role="tablist">
+    <button class="tab" role="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="true" data-tab="feedback">Feedback <span class="count" id="count-feedback"></span></button>
+    <button class="tab" role="tab" id="tab-publish" aria-controls="panel-publish" aria-selected="false" tabindex="-1" data-tab="publish">Edits &amp; publishing <span class="count" id="count-publish"></span></button>
+    <button class="tab" role="tab" id="tab-leads" aria-controls="panel-leads" aria-selected="false" tabindex="-1" data-tab="leads">Leads <span class="count" id="count-leads"></span></button>
+    <button class="tab" role="tab" id="tab-users" aria-controls="panel-users" aria-selected="false" tabindex="-1" data-tab="users">Users</button>
+    <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1" data-tab="settings">My settings</button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <p class="loading" id="boot">Loading…</p>
+
+  <!-- Feedback -->
+  <section class="panel" id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+    <div class="spread">
+      <div class="panel__head">
+        <h1>Feedback</h1>
+        <p class="muted">Notes left with the feedback button on the dev site. Urgent ones are at the top.</p>
+      </div>
+      <div class="row">
+        <label class="check small"><input type="checkbox" id="fb-mine"> Only mine</label>
+        <button class="btn" type="button" id="fb-refresh">Refresh</button>
+      </div>
+    </div>
+    <div class="chips" role="group" aria-label="Show" id="fb-chips"></div>
+    <p class="visually-hidden" role="status" aria-live="polite" id="fb-status"></p>
+    <div class="list" id="fb-list"></div>
+  </section>
+
+  <!-- Edits & publishing -->
+  <section class="panel" id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden>
+    <div class="panel__head">
+      <h1>Edits &amp; publishing</h1>
+      <p class="muted">Changes show on the dev site straight away. The live site only changes when you press Publish.</p>
+    </div>
+    <div class="publish-box" id="pub-box"></div>
+    <div class="stack">
+      <h2>Waiting to go live</h2>
+      <div class="list" id="edits-list"></div>
+    </div>
+    <div class="stack">
+      <h2>Past publishes</h2>
+      <div class="hist" id="pub-history"></div>
+    </div>
+  </section>
+
+  <!-- Leads -->
+  <section class="panel" id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
+    <div class="spread">
+      <div class="panel__head">
+        <h1>Leads</h1>
+        <p class="muted">Requests from the “Start a project” form on the website.</p>
+      </div>
+      <button class="btn" type="button" id="leads-refresh">Refresh</button>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <label for="leads-search">Search</label>
+        <input id="leads-search" type="search" placeholder="Company, name, email or product" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="leads-filter">Show</label>
+        <select id="leads-filter">
+          <option value="">All requests</option>
+          <option value="open">Still open (New, Contacted, Quoted)</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="quoted">Quoted</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+      </div>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" id="leads-status"></p>
+    <div class="list" id="leads-list"></div>
+  </section>
+
+  <!-- Users -->
+  <section class="panel" id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+    <div class="panel__head">
+      <h1>Users</h1>
+      <p class="muted">People who can sign in to this admin and the dev site.</p>
+    </div>
+    <div class="list" id="users-list"></div>
+    <div class="card card--muted" id="add-user-card" hidden>
+      <h2>Add a person</h2>
+      <form id="add-user-form" class="stack" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nu-name">Name <span class="req">(required)</span></label>
+            <input id="nu-name" type="text" autocomplete="off" required maxlength="80" aria-describedby="nu-name-err">
+            <p class="err" id="nu-name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="nu-email">Email <span class="req">(required)</span></label>
+            <input id="nu-email" type="email" inputmode="email" autocomplete="off" required maxlength="160" aria-describedby="nu-email-err">
+            <p class="err" id="nu-email-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="nu-role">Role</label>
+            <select id="nu-role" aria-describedby="nu-role-hint">
+              <option value="owner" selected>Owner</option>
+              <option value="admin">Admin</option>
+            </select>
+            <p class="hint" id="nu-role-hint">Owners can leave feedback, edit and publish. Admins can also add and remove people.</p>
+          </div>
+        </div>
+        <div class="notice" id="nu-msg" role="status" aria-live="polite"></div>
+        <div><button class="btn btn--primary" type="submit">Add person</button></div>
+      </form>
+      <div id="nu-result" class="stack" hidden></div>
+    </div>
+  </section>
+
+  <!-- My settings -->
+  <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="panel__head">
+      <h1>My settings</h1>
+      <p class="muted" id="set-email"></p>
+    </div>
+    <div class="card narrow">
+      <h2>Your name</h2>
+      <form id="name-form" class="stack" novalidate>
+        <div class="field">
+          <label for="set-name">Name <span class="req">(required)</span></label>
+          <input id="set-name" type="text" autocomplete="name" required maxlength="80" aria-describedby="set-name-err">
+          <p class="err" id="set-name-err" hidden></p>
+        </div>
+        <div class="notice" id="name-msg" role="status" aria-live="polite"></div>
+        <div><button class="btn btn--primary" type="submit">Save name</button></div>
+      </form>
+    </div>
+    <div class="card narrow">
+      <h2>Email me when…</h2>
+      <fieldset class="stack-sm" style="border:0;padding:0;margin:0" id="notify-set">
+        <legend class="visually-hidden">Email me when</legend>
+        <label class="check"><input type="checkbox" data-notify="feedback"> <span>Someone leaves new feedback</span></label>
+        <label class="check"><input type="checkbox" data-notify="ready"> <span>A change is ready for you to look at</span></label>
+        <label class="check"><input type="checkbox" data-notify="published"> <span>The live site is updated (someone pressed Publish)</span></label>
+        <label class="check"><input type="checkbox" data-notify="lead"> <span>A new request comes in from the website form</span></label>
+      </fieldset>
+      <div class="notice" id="notify-msg" role="status" aria-live="polite"></div>
+    </div>
+    <div class="card narrow">
+      <h2>Change password</h2>
+      <form id="pw-form" class="stack" novalidate>
+        <input type="text" autocomplete="username" id="pw-username" hidden>
+        <div class="field">
+          <label for="pw-current">Current password <span class="req">(required)</span></label>
+          <input id="pw-current" type="password" autocomplete="current-password" required aria-describedby="pw-current-err">
+          <p class="err" id="pw-current-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="pw-new">New password <span class="req">(required)</span></label>
+          <div class="pw-wrap">
+            <input id="pw-new" type="password" autocomplete="new-password" minlength="10" required aria-describedby="pw-new-hint pw-new-err">
+            <button type="button" class="btn btn--quiet pw-toggle" data-pw-toggle="pw-new" aria-pressed="false">Show</button>
+          </div>
+          <p class="hint" id="pw-new-hint">At least 10 characters.</p>
+          <p class="err" id="pw-new-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="pw-new2">Type the new password again <span class="req">(required)</span></label>
+          <input id="pw-new2" type="password" autocomplete="new-password" required aria-describedby="pw-new2-err">
+          <p class="err" id="pw-new2-err" hidden></p>
+        </div>
+        <div class="notice" id="pw-msg" role="status" aria-live="polite"></div>
+        <div><button class="btn btn--primary" type="submit">Change password</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

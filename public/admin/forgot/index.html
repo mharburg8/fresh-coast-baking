@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>Forgot password · Fresh Coast admin</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="forgot">
+<main class="auth">
+  <div class="auth__card">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Fresh Coast Baking Co.</a>
+    <div class="stack-sm">
+      <h1>Forgot your password?</h1>
+      <p class="muted">Type the email you sign in with. We'll email you a link to choose a new password.</p>
+    </div>
+    <form id="forgot-form" class="stack" novalidate>
+      <div class="field">
+        <label for="email">Email <span class="req">(required)</span></label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required aria-describedby="email-err">
+        <p class="err" id="email-err" hidden></p>
+      </div>
+      <div class="notice" id="form-msg" role="status" aria-live="polite"></div>
+      <button class="btn btn--primary btn--big" type="submit">Email me a link</button>
+    </form>
+    <a href="/admin/login/">Back to sign in</a>
+  </div>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

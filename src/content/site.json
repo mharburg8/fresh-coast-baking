@@ -1,0 +1,162 @@
+{
+  "cta": "Start a project with us!",
+  "nav": {
+    "logo": { "src": "/img/fresh-coast-logo-full-240.png", "alt": "Fresh Coast Baking Co." },
+    "links": {
+      "capabilities": "Capabilities ",
+      "certifications": "Certifications",
+      "partners": "Partners",
+      "about": "About"
+    },
+    "menu": {
+      "groups": [
+        { "label": "Cookies", "items": [
+          { "href": "#cookies", "name": "Cookies", "sub": "Extruded or rotary molded" },
+          { "href": "#stuffed", "name": "Stuffed cookies", "sub": "Encruster filled" }
+        ] },
+        { "label": "Cakes and bites", "items": [
+          { "href": "#cakes", "name": "Cakes and brownies", "sub": "Tray deposited" },
+          { "href": "#muffins", "name": "Mini muffins and brownie bites", "sub": "Multi-head deposited" }
+        ] }
+      ],
+      "card": {
+        "img": { "src": "/img/boxes-conveyor.jpg", "srcset": "/img/boxes-conveyor-800.jpg 800w", "alt": "Packed cases on the conveyor at the end of the line" },
+        "title": "Packing and shipping",
+        "sub": "Packed, stored and sent out"
+      }
+    }
+  },
+  "hero": {
+    "kicker": "Family owned, woman owned and SQF certified",
+    "title": "Contract Bakery Manufacturing\nDetroit, MI",
+    "lead": "From development to scaled production and nationwide distribution, we are here to help.",
+    "secondary": "See what we make",
+    "video": { "src": "/media/hero-depositor.mp4", "poster": "/media/hero-depositor-poster.jpg", "label": "A multi-head depositor filling trays of muffin cups with batter" },
+    "float": { "before": "Made with Love ", "heart": "❤️", "after": " in Detroit since 2022" }
+  },
+  "capabilities": {
+    "title": "Four product lines. ",
+    "titleMuted": "All baked in Detroit.",
+    "lines": [
+      { "id": "cookies", "name": "Cookies", "line": "Extruded or rotary molded, sold baked or as frozen dough pucks.", "pics": [
+        { "src": "/img/cookie-dough-racks.jpg", "alt": "Speed racks of sheet trays holding portioned cookie dough, ready for the oven", "w": 1200, "h": 1600, "small": true, "cutout": false },
+        { "src": "/img/cookie-racks-full.jpg", "alt": "Speed racks full of baked cookies on the production floor", "w": 1800, "h": 1350, "small": true, "cutout": false },
+        { "src": "/img/chocolate-chunk-rows.jpg", "alt": "Rows of baked chocolate chunk cookies lined up on parchment", "w": 1800, "h": 1350, "small": true, "cutout": false },
+        { "src": "/img/cherry-cookie-dough.jpg", "alt": "Portions of cherry chocolate chip cookie dough topped with cherries on a sheet tray", "w": 1800, "h": 1350, "small": true, "cutout": false },
+        { "src": "/img/cookie-dough-pucks.jpg", "alt": "A case of frozen chocolate chip cookie dough pucks, ready to bake", "w": 1200, "h": 1600, "small": true, "cutout": false },
+        { "src": "/img/stuffed-dough-line.jpg", "alt": "Portions of cookie dough moving along a blue production belt", "w": 960, "h": 540, "small": true, "cutout": false },
+        { "src": "/img/retail-cookie-set.jpg", "alt": "Packaged chocolate chunk and sea salt cookies in retail bags beside a pink price card", "w": 1280, "h": 720, "small": true, "cutout": false }
+      ] },
+      { "id": "stuffed", "name": "Stuffed cookies", "line": "Encruster filled: your filling sealed inside the dough.", "pics": [
+        { "src": "/img/stuffed-cookie-cut.jpg", "alt": "A gloved hand holding a stuffed cookie cut open to show its chocolate filling", "w": 1200, "h": 1600, "small": true, "cutout": false },
+        { "src": "/img/stuffed-pb-cookie-cut.jpg", "alt": "A peanut butter cookie cut open to show its chocolate filling, with bake notes on the parchment", "w": 1800, "h": 1350, "small": true, "cutout": false },
+        { "src": "/img/stuffed-sprinkle-cream.jpg", "alt": "A sprinkle cookie cut open to show its cream filling", "w": 1350, "h": 1800, "small": true, "cutout": false },
+        { "src": "/img/stuffed-sprinkle-pink.jpg", "alt": "Sprinkle cookies cut open to show a pink filling", "w": 1350, "h": 1800, "small": true, "cutout": false }
+      ] },
+      { "id": "cakes", "name": "Cakes and brownies", "line": "Tray deposited, from sheet cakes to round cookie cakes.", "pics": [
+        { "src": "/img/cookie-cakes-tins.jpg", "alt": "Baked cookie cakes in round foil tins on a stainless table", "w": 1464, "h": 1600, "small": true, "cutout": false },
+        { "src": "/img/brownie-slab-cut.jpg", "alt": "A gloved hand cutting a slab of brownie out of its baking tray", "w": 1349, "h": 1800, "small": true, "cutout": false },
+        { "src": "/img/brownies-round-square.jpg", "alt": "Two hands holding a round brownie and a square brownie", "w": 1800, "h": 1350, "small": true, "cutout": false },
+        { "src": "/img/heart-cookie-cake.jpg", "alt": "A heart-shaped chocolate chip cookie cake in its tray", "w": 1200, "h": 1600, "small": true, "cutout": false },
+        { "src": "/img/chocolate-cake-retail-box.jpg", "alt": "Avalon Cadillac Square chocolate cake in its windowed retail box", "w": 1542, "h": 1600, "small": true, "cutout": true },
+        { "src": "/img/cake-tray.jpg", "alt": "A tray of frosted sheet cake topped with chopped nuts", "w": 1200, "h": 675, "small": true, "cutout": false }
+      ] },
+      { "id": "muffins", "name": "Mini muffins and brownie bites", "line": "Multi-head deposited, cupped or bulk packed.", "pics": [
+        { "src": "/img/hero-muffin-trays.jpg", "alt": "Trays of freshly baked poppy seed muffins on the production floor", "w": 2000, "h": 1500, "small": true, "cutout": false }
+      ] }
+    ],
+    "more": { "text": "Have something that is not on this list? We are always happy to discuss it. ", "link": "Tell us about it" }
+  },
+  "approach": {
+    "label": "How we work",
+    "text": {
+      "before": "You focus on selling. We take your product from recipe development and ingredient sourcing through baking, packaging and distribution, and we work out the ",
+      "highlight": "unit economics",
+      "after": " with you before it scales."
+    },
+    "strip": [
+      { "src": "/img/test-bake-weights.jpg", "alt": "Test-bake cookies on parchment with their weights written beside each one", "w": 1350, "h": 1800, "small": true, "cutout": false },
+      { "src": "/img/bagged-cookies-case.jpg", "alt": "Sleeves of bagged cookies packed into a lined shipping case", "w": 2000, "h": 1500, "small": true, "cutout": false },
+      { "src": "/img/cookie-racks-wide.jpg", "alt": "A row of bakery racks loaded with trays of cookies", "w": 1800, "h": 1350, "small": true, "cutout": false }
+    ],
+    "video": { "src": "/media/case-blanks.mp4", "poster": "/media/case-blanks-poster.jpg", "label": "Stacks of flat shipping case blanks ready to be folded" }
+  },
+  "safety": {
+    "title": "Certifications",
+    "certs": [
+      { "big": "SQF", "small": "Food Safety Code" },
+      { "img": { "src": "/img/icon-non-gmo-project.png", "alt": "Non-GMO Project Verified", "w": 246, "h": 180 } },
+      { "big": "KM", "small": "Kosher Michigan" },
+      { "img": { "src": "/img/icon-woman-owned.png", "alt": "Woman Owned", "w": 390, "h": 180 } }
+    ]
+  },
+  "partners": {
+    "title": "Brand partners",
+    "lede": "We produce for brands you may already know.",
+    "list": [
+      { "href": "https://avalonbreads.net/", "logo": { "src": "/img/logo-avalon.jpg", "w": 600, "h": 338 }, "name": "Avalon International Breads", "desc": "Our founding partner" },
+      { "href": "https://dvinecookies.com/", "logo": { "src": "/img/logo-dvine.jpg", "w": 600, "h": 338 }, "name": "D’Vine Cookies", "desc": "Cookies" }
+    ],
+    "carousel": {
+      "label": "Partner products we make",
+      "slides": [
+        { "src": "/img/avalon-oatmeal-clamshells.jpg", "alt": "Rows of Avalon oatmeal raisin cookies in labelled clamshells, packed for retail", "w": 1599, "h": 1227, "small": true, "cutout": false },
+        { "src": "/img/avalon-pb-clamshell.jpg", "alt": "Avalon peanut butter cookies in a labelled clamshell", "w": 1800, "h": 1350, "small": true, "cutout": true },
+        { "src": "/img/avalon-packs.jpg", "alt": "Clamshell packs of Avalon sea salt chocolate chunk cookies with blue labels", "w": 1920, "h": 1080, "small": true, "cutout": false }
+      ]
+    }
+  },
+  "about": {
+    "title": "Our Story",
+    "text": "Fresh Coast Baking Co. opened in 2022, forged through a partnership with Avalon Bakery in Detroit. Two former employees of the Avalon operations team started the Fresh Coast Baking Co. food manufacturing entity to fill a need for Avalon and other Michigan companies looking for help in scaling and producing their products. Today Fresh Coast has 20 employees and is partnered with dozens of entities throughout Michigan to bring delicious, high quality food to the people!",
+    "founders": [
+      { "img": { "src": "/img/suzanne-dysart.jpg", "alt": "Suzanne Dysart", "w": 294, "h": 394 }, "name": "Suzanne Dysart", "role": "Co-founder" },
+      { "img": { "src": "/img/franz-narowski.jpg", "alt": "Franz Narowski", "w": 294, "h": 394 }, "name": "Franz Narowski", "role": "Co-founder" }
+    ]
+  },
+  "faq": {
+    "title": "Questions brands ask",
+    "lede": "Anything else goes in the project form.",
+    "items": [
+      { "q": "Can you develop our recipe?", "a": "Yes. Our in-house team develops new recipes and scales existing ones from a test batch to full production." },
+      { "q": "Do you make ambient and frozen products?", "a": "Both. We make shelf-stable baked goods and frozen products such as cookie dough pucks." },
+      { "q": "What packaging can you run?", "a": "Clamshell, flow wrap, shrink wrap and hand pack, for retail or foodservice, plus bulk formats." },
+      { "q": "Is your plant kosher certified?", "a": "Yes. We hold Kosher Michigan certification alongside the SQF Food Safety Code." },
+      { "q": "Can you store and ship finished product?", "a": "Yes. We warehouse finished goods and arrange distribution from our plant in Detroit." }
+    ]
+  },
+  "start": {
+    "title": "Project questionnaire + get a quote",
+    "lede": "Tell us about your product in three short steps. We read every request and reply with what we can make, how and what comes next.",
+    "video": { "src": "/media/dough-mixing.mp4", "poster": "/media/dough-mixing-poster.jpg", "label": "Chocolate chunks folded into cookie dough in a spiral mixer" }
+  },
+  "footer": {
+    "title": "Your product, made in Detroit",
+    "sub": "Three short steps tell us what you need.",
+    "logo": { "src": "/img/fresh-coast-logo-full.png", "alt": "Fresh Coast Baking Co." },
+    "lede": "Contract Baking Manufacturing",
+    "address": "4731 Bellevue St, Detroit, MI 48207",
+    "phone": "734-660-0557",
+    "directions": "Get directions",
+    "columns": [
+      { "title": "Make", "links": [
+        { "href": "#cookies", "label": "Cookies" },
+        { "href": "#stuffed", "label": "Stuffed cookies" },
+        { "href": "#cakes", "label": "Cakes" },
+        { "href": "#muffins", "label": "Muffins" }
+      ] },
+      { "title": "Work", "links": [
+        { "href": "#approach", "label": "How we work" },
+        { "href": "#safety", "label": "Certifications" },
+        { "href": "#faq", "label": "Questions" }
+      ] },
+      { "title": "Company", "links": [
+        { "href": "#about", "label": "About" },
+        { "href": "#partners", "label": "Partners" },
+        { "href": "/privacy/", "label": "Privacy policy" }
+      ] }
+    ],
+    "toTop": "Back to top",
+    "trademarks": "Partner names and logos are trademarks of their owners"
+  }
+}
