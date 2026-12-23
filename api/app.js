@@ -1,4 +1,4 @@
-// One function for the admin and dev-site API. vercel.json rewrites /api/<route> to /api/app?route=<route>.
+// The admin and dev-site API. On Cloudflare Pages, functions/api/[[route]].js calls handle(); locally scripts/feedback-server.mjs does.
 // Contract: ops/ADMIN_SPEC.md. Never logs passwords, tokens or note text.
 import { q, one, audit } from '../lib/db.js';
 import { sign, verify, readCookie, cookieHeader, MAX_AGE } from '../lib/session.js';
@@ -85,7 +85,7 @@ const routes = {
   // ---- auth
   async 'POST auth/login'(request) {
     const b = await body(request);
-    const email = clip(b.email, 200).trim().toLowerCase(), ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
+    const email = clip(b.email, 200).trim().toLowerCase(), ip = request.headers.get('cf-connecting-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
     if (await tooMany([`e:${email}`, `i:${ip}`])) return fail(429, 'slow_down', 'Too many tries. Please wait 15 minutes and try again, or reset your password.');
     const u = await one('select * from users where email = $1', [email]);
     const good = await check(clip(b.password, 200), u?.password_hash);
@@ -159,7 +159,7 @@ const routes = {
     if (editType === 'text') value = clip(b.new_value, 4000);
     if (editType === 'photo') value = clip(b.photo_url, 500);
     if (editType && (!editKey || !/^[A-Za-z0-9_.-]+$/.test(editKey) || !value)) return fail(422, 'bad_edit', 'That edit is missing the new text or photo.');
-    if (editType === 'photo' && !/^(https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\/|\/uploads\/)/.test(value)) return fail(422, 'bad_photo', 'Please upload the photo again.');
+    if (editType === 'photo' && !/^\/uploads\/owner-uploads\/[a-z0-9.-]+$/.test(value)) return fail(422, 'bad_photo', 'Please upload the photo again.');
     if (editType === 'photo' && /video/i.test(editKey) !== /\.mp4$/i.test(value)) return fail(422, 'bad_media', /video/i.test(editKey) ? 'This spot needs an MP4 video.' : 'This spot needs a photo.');
     let comment = clip(b.comment, 4000).trim();
     if (!comment && editType) comment = editType === 'text' ? 'Changed the text.' : 'Replaced the photo.';
@@ -234,7 +234,7 @@ const routes = {
     if (!TYPES[type]) return fail(415, 'type', 'Please choose a JPG, PNG or WebP photo, or an MP4 video.');
     const buf = Buffer.from(await request.arrayBuffer());
     if (!buf.length) return fail(422, 'empty', 'That file is empty.');
-    if (buf.length > TYPES[type][1]) return fail(413, 'too_big', type === 'video/mp4' ? 'Videos over 4 MB are too big to upload here. Send it to Mark and he’ll add it.' : 'That photo is too big. Try a smaller one.');
+    if (buf.length > TYPES[type][1]) return fail(413, 'too_big', type === 'video/mp4' ? 'Videos can be up to 50 MB. Trim it or send it to Mark and he’ll add it.' : 'That photo is too big (up to 15 MB). Try a smaller one.');
     const url = await save(buf, type, request.headers.get('x-filename') || '');
     audit(u.id, 'upload', { type, bytes: buf.length });
     return ok({ url });

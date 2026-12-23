@@ -1,9 +1,9 @@
 ---
 // Fresh Coast Baking Co. — home page. One page; every section is an #id.
-// Old WordPress URLs are redirected in vercel.json.
+// Old WordPress URLs are redirected in public/_redirects.
 import site from '../content/site.json';
 const year = new Date().getFullYear();
-const isDev = process.env.FC_SITE === 'dev' || process.env.VERCEL_GIT_COMMIT_REF === 'dev';
+const isDev = process.env.FC_SITE === 'dev' || process.env.CF_PAGES_BRANCH === 'dev';
 // Escape a JSON string and turn "\n" into <br> (for headings with a line break).
 const br = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).split('\n').join('<br>');
 const { nav, hero, capabilities, approach, safety, partners, about, faq, start, footer } = site;

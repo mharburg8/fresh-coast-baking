@@ -1,0 +1,11 @@
+# Cloudflare Pages project for freshcoastbaking.com. Production = main branch; dev.freshcoastbaking.com = dev branch.
+# Settings and secrets (SESSION_SECRET, DATABASE_URL, GITHUB_TOKEN, ...) are set in the Cloudflare dashboard,
+# never in this file. See ops/LAUNCH.md.
+name = "fresh-coast-baking"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "fresh-coast-uploads"

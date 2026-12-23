@@ -4,8 +4,8 @@
      - pointed at a photo/video (data-edit-photo, or a slide/figure holding one) → "Replace this photo/video"
      - anything else, or "Describe a change instead" → description + "Who should handle it?" (Claude on dev / Mark)
    Also lists My notes (status, replies, reply box) and links to the admin. Contract: ops/ADMIN_SPEC.md.
-   Uploads: Vercel caps request bodies at 4.5 MB (server limit 4.4 MB), so photos are resized here to ≤ 2400 px and
-   re-encoded as JPEG 0.85 (PNG kept only when it has transparency and stays under 4 MB); videos only up to 4 MB.
+   Uploads: photos are resized here to ≤ 2400 px and re-encoded as JPEG 0.85 (PNG kept only when it has transparency
+   and stays under 4 MB), which also strips location data; videos (MP4) up to 50 MB. Server limits: 15 MB photo, 50 MB video.
    Keys: F starts pointing (when not typing), Esc cancels pointing / closes, Cmd/Ctrl+Enter sends. */
 (() => {
   if (window.__fcFeedback) return; window.__fcFeedback = true;
@@ -15,8 +15,8 @@
   const STATUS = { new: 'New', in_progress: 'In progress', ready: 'Ready to review', published: 'Live', wont_do: 'Won’t do' };
   const IMG_IN = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];   // what owners may pick (HEIC decodes in Safari)
   const VIDEO_TYPES = ['video/mp4'];
-  const MB = 1048576, SERVER_MAX = 4.4 * MB, VIDEO_MAX = 4 * MB, PNG_KEEP_MAX = 4 * MB, IMG_EDGE = 2400, JPEG_Q = 0.85;
-  const VIDEO_TOO_BIG = 'Videos over 4 MB are too big to upload here. Send it to Mark and he’ll add it.';
+  const MB = 1048576, SERVER_MAX = 15 * MB, VIDEO_MAX = 50 * MB, PNG_KEEP_MAX = 4 * MB, IMG_EDGE = 2400, JPEG_Q = 0.85;
+  const VIDEO_TOO_BIG = 'Videos can be up to 50 MB. Trim it or send it to Mark and he’ll add it.';
   const TOAST_EDIT = 'Saved on the dev site. It goes live when someone presses Publish in the admin.';
   const SIGNED_OUT = 'You’ve been signed out. Open the admin to sign in again, then come back.';
 
@@ -45,7 +45,7 @@
     x.onload = () => {
       let j = {}; try { j = JSON.parse(x.responseText); } catch {}
       if (x.status === 401) return reject(Object.assign(new Error(SIGNED_OUT), { signedOut: true }));
-      if (x.status === 413 && !j.message) return reject(new Error('That file is too big to upload here (4 MB limit). Send it to Mark and he’ll add it.'));
+      if (x.status === 413 && !j.message) return reject(new Error('That file is too big to upload here. Send it to Mark and he’ll add it.'));
       if (x.status < 200 || x.status >= 300 || j.ok === false || !j.url) return reject(new Error(j.message || 'The upload didn’t work. Please try again.'));
       resolve(j.url);
     };
@@ -422,7 +422,7 @@
     const setupPhoto = el => {
       const isVideo = el.localName === 'video';
       fileIn.accept = (isVideo ? VIDEO_TYPES : IMG_IN).join(',');
-      $('#fc-file-h').textContent = isVideo ? 'MP4 video, up to 4 MB (a few seconds, silent: it plays muted on a loop). Bigger videos: send them to Mark.'
+      $('#fc-file-h').textContent = isVideo ? 'MP4 video, up to 50 MB (it plays muted on a loop, so silent clips work best).'
         : 'JPG, PNG, WebP or iPhone photo. It’s resized for the web before upload, and location data is removed.';
       $('#fc-file-l').firstChild.textContent = isVideo ? 'New video ' : 'New photo ';
       clearFile();
@@ -603,7 +603,7 @@
           const bar = $('.bar'), fill = $('.bar i'), isVideo = file.type.startsWith('video/');
           busy(isVideo ? 'Checking…' : 'Resizing…');
           const prepared = isVideo ? { blob: file, ext: 'mp4' } : await prepareImage(file);
-          if (prepared.blob.size > SERVER_MAX) throw new Error(isVideo ? VIDEO_TOO_BIG : 'That photo is too big to upload here. Send it to Mark and he’ll add it.');
+          if (prepared.blob.size > (isVideo ? VIDEO_MAX : SERVER_MAX)) throw new Error(isVideo ? VIDEO_TOO_BIG : 'That photo is too big to upload here. Send it to Mark and he’ll add it.');
           bar.hidden = false; busy('Uploading…');
           const url = await upload(prepared.blob, safeName(file.name, prepared.ext), p => { fill.style.width = Math.round(p * 100) + '%'; busy(`Uploading ${Math.round(p * 100)}%`); });
           busy('Saving…');

@@ -79,3 +79,8 @@ Partner one-liners ("Ice cream sandwiches", "Cookies") are my inference from nam
 - "Claude makes the change" notes → GitHub repository_dispatch → .github/workflows/claude-feedback.yml (dev branch only) → /api/hooks/claude.
 - Local: `npm run review` (dev mode, PGlite in .data, uploads in .data/uploads); first login `node scripts/admin-user.mjs add <email> "<name>" admin`.
 - Waiting on Mark: GitHub repo, Vercel Pro team + Neon + Blob, env vars, Anthropic key with cap, Resend + DNS, Search Console verification method, SQF + Kosher Michigan logo files, phone confirm.
+- 2026-12-23: switched hosting to **Cloudflare Pages** (Mark: free for business use, 100 MB uploads). Vercel files removed;
+  functions/ (API, prequal, uploads from R2, _middleware gate: everything but PUBLIC_HOSTS needs a session),
+  public/_redirects + _headers, wrangler.toml (R2 binding UPLOADS). scrypt/sessions verified in workerd; gate/redirects/
+  headers verified in `wrangler pages dev`; full Chrome e2e passes locally. Launch steps: ops/LAUNCH.md (Cloudflare).
+  Waiting on Mark: business Cloudflare account + Git connect, Neon, `npx wrangler login`, GitHub token, Anthropic key.

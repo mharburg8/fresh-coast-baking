@@ -1,0 +1,17 @@
+/about /#about 301
+/comanufacturing /#capabilities 301
+/brand-partners /#partners 301
+/contact /#start 301
+/2023/10/26/cookies /#cookies 301
+/2023/11/19/cakes-and-brownies /#cakes 301
+/2023/11/20/muffins-and-bites /#muffins 301
+/2023/11/20/stuffed /#stuffed 301
+/2023/11/20/cookie-ice-cream-sandwiches /#capabilities 301
+/2023/11/20/pre-portioned-ice-cream /#capabilities 301
+/2024/09/08/packaging /#approach 301
+/feed / 301
+/wp-admin / 301
+/wp-admin/* / 301
+/wp-content/* / 301
+/wp-login.php / 301
+/wp-json/* / 301

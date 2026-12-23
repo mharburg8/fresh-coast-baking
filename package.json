@@ -11,11 +11,10 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.1",
-    "@vercel/blob": "2.9.0",
-    "@vercel/functions": "3.12.2",
     "astro": "7.4.14"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.6.1"
+    "@electric-sql/pglite": "0.6.1",
+    "wrangler": "4.172.1"
   }
 }
