@@ -1,11 +1,45 @@
-# Cloudflare Pages project for freshcoastbaking.com. Production = main branch; dev.freshcoastbaking.com = dev branch.
-# Settings and secrets (SESSION_SECRET, DATABASE_URL, GITHUB_TOKEN, ...) are set in the Cloudflare dashboard,
-# never in this file. See ops/LAUNCH.md.
+# Cloudflare Workers for Fresh Coast Baking Co.
+#   live:  worker "fresh-coast-baking"      (main branch)  → freshcoastbaking.com
+#   dev:   worker "fresh-coast-baking-dev"  (dev branch)   → dev.freshcoastbaking.com   (deploy with --env dev)
+# Secrets (SESSION_SECRET, DATABASE_URL, GITHUB_TOKEN, ...) are set with `wrangler secret put`, never in this file.
+# See ops/LAUNCH.md.
 name = "fresh-coast-baking"
-pages_build_output_dir = "dist"
+main = "worker/index.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
+[build]
+command = "npm run build"
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+SITE_URL = "https://freshcoastbaking.com"
+DEV_URL = "https://dev.freshcoastbaking.com"
+COOKIE_DOMAIN = ".freshcoastbaking.com"
+GITHUB_REPO = "mharburg8/fresh-coast-baking"
+
 [[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "fresh-coast-uploads"
+
+[env.dev]
+name = "fresh-coast-baking-dev"
+routes = [{ pattern = "dev.freshcoastbaking.com", custom_domain = true }]
+
+[env.dev.build]
+command = "FC_SITE=dev npm run build"
+
+[env.dev.vars]
+FC_SITE = "dev"
+SITE_URL = "https://freshcoastbaking.com"
+DEV_URL = "https://dev.freshcoastbaking.com"
+COOKIE_DOMAIN = ".freshcoastbaking.com"
+GITHUB_REPO = "mharburg8/fresh-coast-baking"
+
+[[env.dev.r2_buckets]]
 binding = "UPLOADS"
 bucket_name = "fresh-coast-uploads"

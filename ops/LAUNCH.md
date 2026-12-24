@@ -13,6 +13,7 @@ Nothing touches the live WordPress site until step 6.
 | `www` | 147.79.125.230 | same | replaced by the Cloudflare site |
 | MX | aspmx.l.google.com (1), alt1 + alt2 (5), alt3 + alt4 (10) | **company email (Google Workspace)** | **must be copied exactly** |
 | TXT | v=spf1 include:_spf.google.com ~all | email anti-spoofing | **must be copied** |
+| TXT `google._domainkey` | v=DKIM1; k=rsa; p=MIIBIjAN… | Google email signature (DKIM) | **must be copied** |
 | `dev` | (none) | | added for the dev copy |
 
 ## 1. Cloudflare account for the business (5 min)
