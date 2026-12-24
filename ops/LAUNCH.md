@@ -46,3 +46,12 @@ the site, the admin, the old WordPress links (they redirect) and email. Keep Wor
 
 ## 8. Owners
 I create your admin login on the live database; you add Suzanne and Franz in Admin → Users (as admins).
+
+## Before the swap (Mark, Dec 24: keep WordPress live until the owners finish)
+- freshcoastbaking.com stays on WordPress. The owners work on **dev.freshcoastbaking.com**, admin at
+  **dev.freshcoastbaking.com/admin/** (`FC_PRELAUNCH=1`, `SITE_URL` = the dev address in wrangler.toml).
+- "Publish" before the swap saves the launch version (the `main` Worker), not visible at freshcoastbaking.com.
+- **The swap, only after Mark confirms:** owners publish once more; set dev `SITE_URL` back to
+  https://freshcoastbaking.com and remove `FC_PRELAUNCH`; delete the two A records; attach freshcoastbaking.com + www
+  to the `fresh-coast-baking` Worker; check site, admin, old links, email. ~10 minutes, WordPress can be put back by
+  re-adding the two A records (147.79.125.230).
