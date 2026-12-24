@@ -7,6 +7,8 @@ name = "fresh-coast-baking"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+# No per-version preview links: they would skip the dev lock.
+preview_urls = false
 
 [build]
 command = "npm run build"
@@ -28,6 +30,8 @@ bucket_name = "fresh-coast-uploads"
 
 [env.dev]
 name = "fresh-coast-baking-dev"
+workers_dev = false
+preview_urls = false
 routes = [{ pattern = "dev.freshcoastbaking.com", custom_domain = true }]
 
 [env.dev.build]
