@@ -262,7 +262,7 @@ const routes = {
   async 'GET publishes'() {
     const items = await q(`select p.*, u.name as author from publishes p left join users u on u.id = p.user_id order by p.created_at desc limit 50`);
     const pending = await one(`select count(*)::int as n from edits where status = 'pending'`);
-    return ok({ items, pending: pending.n, dev_ahead: await github.devAhead(), github: github.configured() });
+    return ok({ items, pending: pending.n, dev_ahead: await github.devAhead(), github: github.configured(), prelaunch: process.env.FC_PRELAUNCH === '1' });
   },
   async 'POST publish'(request, u) {
     const b = await body(request);

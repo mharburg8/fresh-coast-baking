@@ -35,7 +35,10 @@ command = "FC_SITE=dev npm run build"
 
 [env.dev.vars]
 FC_SITE = "dev"
-SITE_URL = "https://freshcoastbaking.com"
+# Until the swap, freshcoastbaking.com is still WordPress, so the admin and its email links live on the dev address.
+# At the swap: change this back to https://freshcoastbaking.com.
+SITE_URL = "https://dev.freshcoastbaking.com"
+FC_PRELAUNCH = "1"
 DEV_URL = "https://dev.freshcoastbaking.com"
 COOKIE_DOMAIN = ".freshcoastbaking.com"
 GITHUB_REPO = "mharburg8/fresh-coast-baking"

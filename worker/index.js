@@ -49,7 +49,8 @@ export default {
       }
     }
     const res = await env.ASSETS.fetch(request);
-    if (!isDev) return res;
+    if (!isDev && !url.hostname.endsWith('.workers.dev')) return res;
+    if (!isDev) { const o = new Response(res.body, res); o.headers.set('x-robots-tag', 'noindex, nofollow'); return o; }
     const out = new Response(res.body, res);
     out.headers.set('x-robots-tag', 'noindex, nofollow');
     out.headers.set('cache-control', 'private, no-store');

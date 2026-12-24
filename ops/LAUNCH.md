@@ -1,4 +1,4 @@
-# Launching the new Fresh Coast site on Cloudflare Workers
+Launching the new Fresh Coast site on Cloudflare Workers
 
 Code: **github.com/mharburg8/fresh-coast-baking** (private). `main` = live site, `dev` = dev copy.
 Cloudflare account: Franz@freshcoastbaking.com. Status and next steps, in order.

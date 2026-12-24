@@ -674,7 +674,7 @@
       var no = h('button', { class: 'btn', type: 'button' }, 'Cancel');
       var msg = h('div', { class: 'notice', role: 'status', 'aria-live': 'polite' });
       var conf = h('div', { class: 'confirm', role: 'group', 'aria-labelledby': 'pub-confirm-title' },
-        h('h3', { id: 'pub-confirm-title', tabindex: '-1' }, pub.github ? 'This goes live on freshcoastbaking.com for everyone to see:' : 'Practice publish. This updates this computer’s copy only:'),
+        h('h3', { id: 'pub-confirm-title', tabindex: '-1' }, pub.prelaunch ? 'Before launch: this becomes the version of the new site that goes live when Mark switches freshcoastbaking.com over (the old site stays up until then):' : pub.github ? 'This goes live on freshcoastbaking.com for everyone to see:' : 'Practice publish. This updates this computer’s copy only:'),
         list,
         h('p', { class: 'muted' }, 'It takes 1–2 minutes to show on the live site. If something looks wrong, you can undo it from the history below.'),
         msg, h('div', { class: 'row' }, yes, no));
@@ -686,7 +686,7 @@
         api('POST', 'publish', summary.value.trim() ? { summary: summary.value.trim() } : {}).then(function (d) {
           var det = (d.publish && d.publish.detail) || {};
           var text = det.nothing_new ? 'Done. There was nothing new to send, so the live site is unchanged.'
-            : 'Published. It takes 1–2 minutes to show on the live site' + (pub.github ? ' (refresh freshcoastbaking.com to check).' : '.');
+            : (pub.prelaunch ? 'Saved as the launch version. freshcoastbaking.com keeps showing the old site until Mark switches it over.' : 'Published. It takes 1–2 minutes to show on the live site' + (pub.github ? ' (refresh freshcoastbaking.com to check).' : '.'));
           loadFeedback(true).catch(function () {}).then(loadPublish).then(function () {
             var box2 = $('#pub-box');
             box2.insertBefore(h('p', { class: 'notice notice--ok', role: 'status', tabindex: '-1', id: 'pub-done' }, text), box2.firstChild);
